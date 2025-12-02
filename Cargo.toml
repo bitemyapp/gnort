@@ -1,7 +1,7 @@
 [package]
 name = "gnort"
 authors = ["Chris Allen <cma@bitemyapp.com>"]
-version = "0.1.2"
+version = "0.2.0"
 edition = "2021"
 license = "MIT"
 description = "Datadog statsd client library that provides efficient in-process metrics aggregation"
@@ -15,7 +15,10 @@ maplit = "1.0"
 nonzero_ext = "0.3"
 once_cell = "1.18"
 thiserror = "2.0"
-tracing = "0.1"
+tracing = { version = "0.1", optional = true }
+
+[features]
+logging = ["dep:tracing"]
 
 [dev-dependencies]
 approx = "0.5.1"

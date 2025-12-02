@@ -11,7 +11,18 @@ use governor::{
 };
 use nonzero_ext::nonzero;
 use thiserror::Error;
+#[cfg(feature = "logging")]
 use tracing::{debug, trace};
+
+#[cfg(not(feature = "logging"))]
+macro_rules! debug {
+    ($($arg:tt)+) => { { let _ = format_args!($($arg)+); } }
+}
+
+#[cfg(not(feature = "logging"))]
+macro_rules! trace {
+    ($($arg:tt)+) => { { let _ = format_args!($($arg)+); } }
+}
 
 use crate::{
     client::{sync_client, GnortClient},
